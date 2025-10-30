@@ -320,7 +320,7 @@ async def main(config: Config):
     logger = logging.getLogger("clickhouse_mcp_server")
 
     # create and start server
-    db_server = DatabaseServer(logger=logger, config=config)
+    db_server = DatabaseServer(config=config, logger=logger)
     await db_server.run()
 
 if __name__ == "__main__":

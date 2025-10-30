@@ -1,6 +1,5 @@
 [project]
-name = "clickhouse-mcp-server"
-packages = [{ include = "src/clickhouse_mcp_server" }]
+name = "iflow-mcp_clickhouse-mcp-server"
 version = "0.1.0"
 description = "A Model Context Protocal (MCP) server that enables secure interaction with Clickhouse. This server allows AI assistants to list tables, read data, and execute SQL queries through a controlled interface, making database exploration and analysis safer and more structured."
 readme = "README.md"
@@ -25,6 +24,9 @@ exclude = [
     ".git",
     ".gitignore"
 ]
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/clickhouse_mcp_server"]
 
 [project.scripts]
 clickhouse-mcp-server = "clickhouse_mcp_server:main"
